@@ -25,7 +25,7 @@ window.LICH_GAC_DATA = {
     { id: "dong", ten: "Đông skeleton", ca: 2, nhom: "thuong" },
     { id: "minh", ten: "Minh Mìn", ca: 3, nhom: "thuong" },
     { id: "thang", ten: "Thắng - Sói hoang dã", ca: 4, nhom: "thuong" },
-    { id: "khoa", ten: "Khoa bug", ca: 5, nhom: "codinh" },
+    { id: "khoa", ten: "Khoa pug", ca: 5, nhom: "codinh" },
     { id: "manh", ten: "Mạnh đơ", ca: 6, nhom: "thuong" },
     { id: "phuong", ten: "Phương phấn", ca: 7, nhom: "thuong" },
     { id: "hoang", ten: "Ma Hoàng", ca: 8, nhom: "dem" },
