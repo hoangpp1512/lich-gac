@@ -22,9 +22,11 @@ Trang xem lịch trực ban, chạy hoàn toàn tĩnh trên GitHub Pages.
 - Người **cố định** giữ nguyên ca (Khoa bug – ca 5).
 - Người **chỉ đêm** xoay trong ca 6–9: 6→9, 7→6, 8→7, 9→8.
 - Còn lại **dịch lên 1 ca**: 1→9, 2→1, 3→2, 4→3, 6→4, 7→6, 8→7, 9→8.
-- Khi người chỉ đêm và người thường cùng cần ca 9: người chỉ đêm giữ ca 9,
-  người thường lùi về ca ngày trống gần nhất.
-- Lịch lặp lại chu kỳ **8 ngày**, nên xem được cả ngày trong quá khứ.
+- Khi người chỉ đêm và người thường cùng cần ca 9: người chỉ đêm giữ ca 9.
+  Người thường không bị thả về ca ngày (tránh kẹt ca ngày). Họ xuống ca đêm
+  muộn nhất đang do người thường giữ, rồi những người phía trên được đẩy lên
+  một bậc. Ví dụ 15/12: Minh Mìn ca 8, Đông skeleton ca 7, Hưng ba ba ca 4.
+- Lịch lặp lại chu kỳ **12 ngày**, nên xem được cả ngày trong quá khứ.
 
 ## Đăng nhập
 
