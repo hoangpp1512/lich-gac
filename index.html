@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Lịch gác</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <h1 id="appTitle">LỊCH GÁC</h1>
+    <p id="appSub">Lịch trực ban</p>
+  </div>
+  <div class="appbar-actions">
+    <button id="viewToggle" class="btn btn-ghost" hidden>Xem</button>
+    <button id="authBtn" class="btn btn-ghost">Đăng nhập</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="weeknav" id="weeknav" aria-label="Chọn ngày"></nav>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="view" aria-live="polite"></section>
+  <section id="editor" hidden></section>
+</main>
+
+<footer class="foot">
+  <p id="footNote">Giờ gác theo bảng phân ca. Cần chỉnh sửa? Đăng nhập bằng tài khoản quản trị.</p>
+</footer>
+
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Đăng nhập quản trị</h2>
+    <p class="modal-hint">Chỉ tài khoản trong <code>auth.js</code> mới vào được chế độ chỉnh sửa.</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="loginUser">Tên đăng nhập</label>
+      <input id="loginUser" name="username" type="text" autocomplete="username" required>
+      <label for="loginPass">Mật khẩu</label>
+      <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="loginError" hidden>Sai tên đăng nhập hoặc mật khẩu.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Hủy</button>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="schedule-core.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

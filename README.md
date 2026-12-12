@@ -1,0 +1,80 @@
+# Lịch gác
+
+Trang xem lịch trực ban, chạy hoàn toàn tĩnh trên GitHub Pages.
+
+- **Mọi người**: xem lịch hôm qua, hôm nay và 5 ngày tới, không cần đăng nhập.
+- **Quản trị**: đăng nhập mới sửa được ca và ghi chú.
+
+## Cấu trúc
+
+| File | Nội dung |
+|---|---|
+| `index.html` | Trang chính |
+| `styles.css` | Giao diện (ưu tiên điện thoại) |
+| `app.js` | Hiển thị, đăng nhập, trình sửa |
+| `schedule-core.js` | Thuật toán xoay ca theo Quy luật |
+| `data.js` | Danh sách người, ca, ngày gốc, chỉnh tay |
+| `auth.js` | Tài khoản quản trị (lưu mã băm mật khẩu) |
+
+## Quy luật xoay ca
+
+- Người **cố định** giữ nguyên ca (Khoa bug – ca 5).
+- Người **chỉ đêm** xoay trong ca 6–9: 6→9, 7→6, 8→7, 9→8.
+- Còn lại **dịch lên 1 ca**: 1→9, 2→1, 3→2, 4→3, 6→4, 7→6, 8→7, 9→8.
+- Khi người chỉ đêm và người thường cùng cần ca 9: người chỉ đêm giữ ca 9,
+  người thường lùi về ca ngày trống gần nhất.
+- Lịch lặp lại chu kỳ **8 ngày**, nên xem được cả ngày trong quá khứ.
+
+## Đăng nhập
+
+Tài khoản mặc định (sửa trong `auth.js`):
+
+```
+admin / LichGac@2026
+```
+
+Đổi mật khẩu: mở trang, bấm F12 → Console, chạy:
+
+```js
+bamMatKhau("mật-khẩu-mới")
+```
+
+Dán kết quả vào `matKhauHash` của tài khoản trong `auth.js`.
+
+> Lưu ý: đây là trang tĩnh, mật khẩu chỉ chặn giao diện chứ không phải bảo mật
+> máy chủ. Người rành kỹ thuật có thể sửa dữ liệu trong trình duyệt của họ.
+> Muốn bảo mật thật thì cần backend riêng.
+
+## Cập nhật lịch
+
+Cách 1 – sửa trực tiếp trên GitHub:
+
+1. Mở `data.js`, sửa `nguoi`, `dieuChinh`, `ghiChu`.
+2. Commit.
+
+Cách 2 – dùng trang quản trị:
+
+1. Đăng nhập → **Chỉnh sửa** → chọn ca bằng ô chọn.
+2. Bấm **Xuất data.js** (file được tải về và copy sẵn).
+3. Vào repo trên GitHub, mở `data.js`, dán nội dung mới, commit.
+
+Thay đổi trong trình sửa chỉ lưu trên máy đang dùng cho tới khi bạn đưa
+`data.js` mới lên GitHub.
+
+## Chạy thử trên máy
+
+Mở thẳng `index.html` bằng trình duyệt là được (không cần server).
+
+## Đưa lên GitHub Pages
+
+```bash
+git init
+git add .
+git commit -m "Lich gac"
+git branch -M main
+git remote add origin https://github.com/<tài-khoản>/<repo>.git
+git push -u origin main
+```
+
+Sau đó vào **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+Trang sẽ có địa chỉ `https://<tài-khoản>.github.io/<repo>/`.
