@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f2f5fa" id="themeColor">
 <title>Lịch gác</title>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,13 +15,18 @@
     <p id="appSub">Lịch trực ban</p>
   </div>
   <div class="appbar-actions">
+    <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi sáng / tối">Tối</button>
     <button id="viewToggle" class="btn btn-ghost" hidden>Xem</button>
     <button id="authBtn" class="btn btn-ghost">Đăng nhập</button>
   </div>
 </header>
 
 <main class="wrap">
-  <nav class="weeknav" id="weeknav" aria-label="Chọn ngày"></nav>
+  <div class="rangetabs" id="rangeTabs" role="tablist" aria-label="Phạm vi lịch">
+    <button type="button" class="tab" role="tab" data-range="today" aria-selected="true">Hôm nay</button>
+    <button type="button" class="tab" role="tab" data-range="more">Mở rộng</button>
+  </div>
+  <nav class="weeknav" id="weeknav" aria-label="Chọn ngày" hidden></nav>
 
   <div id="banner" class="banner" hidden></div>
 

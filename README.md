@@ -2,7 +2,8 @@
 
 Trang xem lịch trực ban, chạy hoàn toàn tĩnh trên GitHub Pages.
 
-- **Mọi người**: xem lịch hôm qua, hôm nay và 5 ngày tới, không cần đăng nhập.
+- **Mọi người**: mặc định chỉ thấy lịch hôm nay. Bấm **Mở rộng** để xem hôm qua và 5 ngày tới.
+- Nút **Tối / Sáng** đổi giao diện. Lựa chọn được nhớ trên máy.
 - **Quản trị**: đăng nhập mới sửa được ca và ghi chú.
 
 ## Cấu trúc

@@ -7,6 +7,7 @@
   var KEY_OVERRIDES = "lichgac.dieuChinh.v1";
   var KEY_NOTES = "lichgac.ghiChu.v1";
   var KEY_SESSION = "lichgac.phien.v1";
+  var KEY_THEME = "lichgac.theme.v1";
 
   var NHOM = { thuong: "general", dem: "night", codinh: "fixed" };
 
@@ -82,6 +83,7 @@
 
   var selectedKey = keyOf(today);
   var editMode = false;
+  var range = "today";
   var session = docLocal(KEY_SESSION, null);
 
   function days() {
@@ -198,6 +200,13 @@
   var weeknav = document.getElementById("weeknav");
 
   function renderNav() {
+    var showDays = range === "more" || editMode;
+    weeknav.hidden = !showDays;
+    document.getElementById("rangeTabs").hidden = editMode;
+    Array.prototype.forEach.call(document.querySelectorAll("#rangeTabs .tab"), function (tab) {
+      tab.setAttribute("aria-selected", tab.getAttribute("data-range") === range ? "true" : "false");
+    });
+    if (!showDays) return;
     var html = "";
     days().forEach(function (d) {
       var k = keyOf(d);
@@ -210,6 +219,14 @@
     });
     weeknav.innerHTML = html;
   }
+
+  document.getElementById("rangeTabs").addEventListener("click", function (e) {
+    var tab = e.target.closest(".tab");
+    if (!tab) return;
+    range = tab.getAttribute("data-range");
+    if (range === "today") selectedKey = keyOf(today);
+    render();
+  });
 
   weeknav.addEventListener("click", function (e) {
     var b = e.target.closest(".chip");
@@ -266,7 +283,8 @@
       html += '<li class="shift-row' + (night ? " is-night" : "") +
         (nowShift === c.so ? " is-now" : "") + '">' +
         '<div class="shift-time">' + c.gio + "<small>Ca " + c.so + " · " + c.loai + "</small></div>" +
-        '<div class="shift-name">' + (p ? p.ten : "—") + "</div>" +
+        '<div class="shift-name">' + (p ? p.ten : "—") +
+        (nowShift === c.so ? ' <span class="now-pill">Đang gác</span>' : "") + "</div>" +
         "<div>" + tagCua(p) + "</div>" +
         "</li>";
     });
@@ -308,11 +326,12 @@
 
   function renderView() {
     var wide = window.matchMedia("(min-width: 880px)").matches;
-    if (wide) {
+    if (range === "more" && wide) {
       document.getElementById("view").innerHTML = renderTableDates();
-    } else {
-      document.getElementById("view").innerHTML = renderDayCard(parseKey(selectedKey));
+      return;
     }
+    var date = range === "today" ? today : parseKey(selectedKey);
+    document.getElementById("view").innerHTML = renderDayCard(date);
   }
 
   /* ---------------- Trình chỉnh sửa ---------------- */
@@ -454,9 +473,30 @@
     viewToggle.textContent = editMode ? "Xem" : "Chỉnh sửa";
   }
 
+  /* ---------------- Sáng / tối ---------------- */
+
+  function apDungTheme(theme) {
+    var dark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    var btn = document.getElementById("themeBtn");
+    btn.textContent = dark ? "Sáng" : "Tối";
+    btn.setAttribute("aria-label", dark ? "Chuyển giao diện sáng" : "Chuyển giao diện tối");
+    btn.title = dark ? "Đang tối · bấm để sang sáng" : "Đang sáng · bấm để sang tối";
+    var meta = document.getElementById("themeColor");
+    if (meta) meta.setAttribute("content", dark ? "#0b1220" : "#f2f5fa");
+    ghiLocal(KEY_THEME, dark ? "dark" : "light");
+  }
+
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    apDungTheme(cur === "dark" ? "light" : "dark");
+  });
+
   /* ---------------- Khởi động ---------------- */
 
   window.xuatDataJs = xuatDataJs; // dùng cho trang quản trị / kiểm thử
+
+  apDungTheme(docLocal(KEY_THEME, "light"));
 
   document.getElementById("appTitle").textContent = DATA.tieuDe || "LỊCH GÁC";
   document.getElementById("appSub").textContent = DATA.phuDe || "";
