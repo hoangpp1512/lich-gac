@@ -4,8 +4,8 @@
    dieuChinh: chỉnh tay theo từng ngày, dạng { "2026-12-14": { "1": "hung" } }
    ghiChu: ghi chú theo ngày, dạng { "2026-12-14": "Họp giao ban" } */
 window.LICH_GAC_DATA = {
-  tieuDe: "LỊCH GÁC",
-  phuDe: "Lịch trực ban",
+  tieuDe: "LLVT phường Đồng Văn",
+  phuDe: "Lịch gác & phạt",
   ngayGoc: "2026-12-12",
 
   ca: [

@@ -489,6 +489,8 @@
   }
 
   function render() {
+    document.body.classList.toggle("is-phat", section === "phat");
+    syncThemeColor();
     Array.prototype.forEach.call(document.querySelectorAll("#sectionTabs .tab"), function (tab) {
       tab.setAttribute("aria-selected", tab.getAttribute("data-section") === section ? "true" : "false");
     });
@@ -519,9 +521,16 @@
     btn.textContent = dark ? "Sáng" : "Tối";
     btn.setAttribute("aria-label", dark ? "Chuyển giao diện sáng" : "Chuyển giao diện tối");
     btn.title = dark ? "Đang tối · bấm để sang sáng" : "Đang sáng · bấm để sang tối";
-    var meta = document.getElementById("themeColor");
-    if (meta) meta.setAttribute("content", dark ? "#0b1220" : "#f2f5fa");
+    syncThemeColor();
     ghiLocal(KEY_THEME, dark ? "dark" : "light");
+  }
+
+  function syncThemeColor() {
+    var meta = document.getElementById("themeColor");
+    if (!meta) return;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (section === "phat") meta.setAttribute("content", dark ? "#140a0e" : "#fff7f4");
+    else meta.setAttribute("content", dark ? "#0b1220" : "#f2f5fa");
   }
 
   document.getElementById("themeBtn").addEventListener("click", function () {

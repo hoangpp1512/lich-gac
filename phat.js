@@ -84,6 +84,13 @@
     if (dayDiff(start, now) > 0) return "sap";
     return "dang";
   }
+  function hueOf(p, now) {
+    var total = totalDays(p);
+    if (total <= 0) return 120;
+    var left = Math.min(remaining(p, now), total);
+    var done = (total - left) / total;
+    return Math.round(120 * Math.max(0, Math.min(1, done)));
+  }
   function durationText(tuan, ngay) {
     var parts = [];
     if (tuan) parts.push(tuan + " tuần");
@@ -112,7 +119,7 @@
     active.sort(function (a, b) { return endOf(a) - endOf(b); });
 
     var html = '<div class="fine-head">' +
-      "<h2>Phạt</h2>" +
+      "<h2>Danh sách phạt</h2>" +
       '<p class="ratebar">Giảm 1 ngày = <strong>' + money(CFG.giaNgay) +
       "</strong> · Combo 1 tuần = <strong>" + money(CFG.giaTuan) + "</strong></p>" +
       (admin ? '<button type="button" class="btn btn-primary" id="btnAddFine">Thêm án phạt</button>' : "") +
@@ -162,10 +169,16 @@
   function cardHtml(p, now) {
     var st = statusOf(p, now);
     var left = remaining(p, now);
+    var total = totalDays(p);
+    var passed = Math.max(0, total - Math.min(left, total));
+    var pct = total ? Math.round(passed * 100 / total) : 100;
+    var hue = hueOf(p, now);
     var label = st === "dang" ? "Đang phạt" : (st === "sap" ? "Sắp phạt" : "Đã xong");
-    var html = '<article class="fine-card' + (st === "xong" ? " is-done" : "") + '">' +
+    var html = '<article class="fine-card' + (st === "xong" ? " is-done" : "") +
+      '" style="--fine-h: ' + hue + '">' +
       '<div class="fine-top"><h3>' + esc(p.ten) + '</h3><span class="fine-status st-' + st + '">' + label + "</span></div>" +
       '<p class="fine-remain">' + (st === "xong" ? "Hết hạn" : "Còn " + left + " ngày") + "</p>" +
+      '<div class="fine-bar" aria-hidden="true"><span style="width: ' + pct + '%"></span></div>' +
       '<dl class="fine-meta">' +
       "<div><dt>Bắt đầu</dt><dd>" + fmt(parseKey(p.batDau)) + "</dd></div>" +
       "<div><dt>Thời gian</dt><dd>" + durationText(p.tuan, p.ngay) + "</dd></div>" +

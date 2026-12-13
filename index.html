@@ -23,8 +23,18 @@
 
 <main class="wrap">
   <div class="sectiontabs" id="sectionTabs" role="tablist" aria-label="Mục">
-    <button type="button" class="tab" role="tab" data-section="lich" aria-selected="true">Lịch gác</button>
-    <button type="button" class="tab" role="tab" data-section="phat">Phạt</button>
+    <button type="button" class="tab tab-lich" role="tab" data-section="lich" aria-selected="true">
+      <span class="tab-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+      </span>
+      <span class="tab-txt"><strong>Lịch gác</strong><small>Phân ca trực</small></span>
+    </button>
+    <button type="button" class="tab tab-phat" role="tab" data-section="phat" aria-selected="false">
+      <span class="tab-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 19.2a1.4 1.4 0 0 0 1.2 2.1h16a1.4 1.4 0 0 0 1.2-2.1Z"/><path d="M12 9v4.5M12 17.2h.01"/></svg>
+      </span>
+      <span class="tab-txt"><strong>Phạt</strong><small>Đóng phạt · QR</small></span>
+    </button>
   </div>
 
   <div class="rangetabs" id="rangeTabs" role="tablist" aria-label="Phạm vi lịch">
