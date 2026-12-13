@@ -4,6 +4,7 @@ Trang xem lịch trực ban, chạy hoàn toàn tĩnh trên GitHub Pages.
 
 - **Mọi người**: mặc định chỉ thấy lịch hôm nay. Bấm **Mở rộng** để xem hôm qua và 5 ngày tới.
 - Nút **Tối / Sáng** đổi giao diện. Lựa chọn được nhớ trên máy.
+- Mục **Phạt**: xem người bị phạt, ngày bắt đầu, thời gian và ngày kết thúc. Đóng phạt (1 ngày = 15.000đ, 1 tuần = 70.000đ) rồi hiện mã QR MoMo. Admin chỉnh thời gian và xuất `data.js`.
 - **Quản trị**: đăng nhập mới sửa được ca và ghi chú.
 
 ## Cấu trúc

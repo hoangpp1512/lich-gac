@@ -84,6 +84,7 @@
   var selectedKey = keyOf(today);
   var editMode = false;
   var range = "today";
+  var section = "lich";
   var session = docLocal(KEY_SESSION, null);
 
   function days() {
@@ -127,8 +128,9 @@
   function capNhatNutDangNhap() {
     var ok = !!session;
     authBtn.textContent = ok ? "Đăng xuất" : "Đăng nhập";
-    viewToggle.hidden = !ok;
+    viewToggle.hidden = !ok || section === "phat";
     viewToggle.textContent = editMode ? "Xem" : "Chỉnh sửa";
+    if (window.Phat) window.Phat.setAdmin(ok);
   }
 
   function moDangNhap() {
@@ -219,6 +221,13 @@
     });
     weeknav.innerHTML = html;
   }
+
+  document.getElementById("sectionTabs").addEventListener("click", function (e) {
+    var tab = e.target.closest(".tab");
+    if (!tab) return;
+    section = tab.getAttribute("data-section");
+    render();
+  });
 
   document.getElementById("rangeTabs").addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
@@ -405,7 +414,8 @@
       ca: DATA.ca,
       nguoi: DATA.nguoi,
       ghiChu: notes,
-      dieuChinh: overrides
+      dieuChinh: overrides,
+      phat: window.Phat ? window.Phat.exportBlock() : (DATA.phat || {})
     };
     var text = "/* Dữ liệu lịch gác — tải từ trang quản trị ngày " +
       fmtShort(new Date()) + "/" + new Date().getFullYear() + " */\n" +
@@ -431,23 +441,27 @@
     var banner = document.getElementById("banner");
     if (!session) { banner.hidden = true; return; }
     banner.hidden = false;
+    if (section === "phat") {
+      banner.innerHTML =
+        "<strong>Chế độ quản trị</strong>" +
+        '<span class="grow">Sửa án phạt trên máy này. Bấm “Xuất data.js” rồi thay file trên GitHub để mọi người thấy.</span>' +
+        '<button class="btn btn-sm" id="btnExport">Xuất data.js</button>' +
+        '<button class="btn btn-sm btn-danger" id="btnResetPhat">Hoàn tác phạt</button>';
+      document.getElementById("btnExport").addEventListener("click", exportClick);
+      document.getElementById("btnResetPhat").addEventListener("click", function () {
+        if (!confirm("Bỏ các sửa án phạt chưa xuất trên máy này?")) return;
+        window.Phat.resetLocal();
+        toast("Đã hoàn tác án phạt");
+      });
+      return;
+    }
     banner.innerHTML =
       "<strong>Chế độ quản trị</strong>" +
       '<span class="grow">Sửa ca bằng ô chọn. Thay đổi lưu trên máy này; bấm “Xuất data.js” rồi thay file trên GitHub để mọi người thấy.</span>' +
       '<button class="btn btn-sm" id="btnExport">Xuất data.js</button>' +
       '<button class="btn btn-sm btn-danger" id="btnReset">Bỏ chỉnh tay</button>';
 
-    document.getElementById("btnExport").addEventListener("click", function () {
-      var text = xuatDataJs();
-      taiFile("data.js", text);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          toast("Đã tải data.js và copy nội dung");
-        }, function () { toast("Đã tải data.js"); });
-      } else {
-        toast("Đã tải data.js");
-      }
-    });
+    document.getElementById("btnExport").addEventListener("click", exportClick);
 
     document.getElementById("btnReset").addEventListener("click", function () {
       if (!confirm("Bỏ toàn bộ chỉnh tay và ghi chú trên máy này?")) return;
@@ -462,15 +476,38 @@
 
   /* ---------------- Vẽ toàn bộ ---------------- */
 
+  function exportClick() {
+    var text = xuatDataJs();
+    taiFile("data.js", text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast("Đã tải data.js và copy nội dung");
+      }, function () { toast("Đã tải data.js"); });
+    } else {
+      toast("Đã tải data.js");
+    }
+  }
+
   function render() {
-    renderNav();
+    Array.prototype.forEach.call(document.querySelectorAll("#sectionTabs .tab"), function (tab) {
+      tab.setAttribute("aria-selected", tab.getAttribute("data-section") === section ? "true" : "false");
+    });
+    var lich = section === "lich";
+    document.getElementById("rangeTabs").hidden = !lich;
+    document.getElementById("weeknav").hidden = !lich;
+    document.getElementById("view").hidden = !lich || editMode;
+    document.getElementById("editor").hidden = !lich || !editMode;
+    document.getElementById("phatPane").hidden = lich;
+    if (lich) renderNav();
     renderBanner();
-    document.getElementById("view").hidden = editMode;
-    document.getElementById("editor").hidden = !editMode;
-    if (editMode) renderEditor();
+    if (!lich) window.Phat.render();
+    else if (editMode) renderEditor();
     else renderView();
-    viewToggle.hidden = !session;
+    viewToggle.hidden = !session || !lich;
     viewToggle.textContent = editMode ? "Xem" : "Chỉnh sửa";
+    document.getElementById("footNote").textContent = lich
+      ? "Giờ gác theo bảng phân ca. Cần chỉnh sửa? Đăng nhập bằng tài khoản quản trị."
+      : "Đóng phạt hiện mã QR. Admin trừ ngày sau khi nhận tiền.";
   }
 
   /* ---------------- Sáng / tối ---------------- */
@@ -495,6 +532,8 @@
   /* ---------------- Khởi động ---------------- */
 
   window.xuatDataJs = xuatDataJs; // dùng cho trang quản trị / kiểm thử
+  window.Phat.setToast(toast);
+  window.Phat.setAdmin(!!session);
 
   apDungTheme(docLocal(KEY_THEME, "light"));
 

@@ -33,5 +33,17 @@ window.LICH_GAC_DATA = {
   ],
 
   ghiChu: {},
-  dieuChinh: {}
+  dieuChinh: {},
+
+  /* Án phạt. Admin sửa trên web rồi xuất data.js.
+     giaNgay / giaTuan: số tiền để giảm án.
+     danhSach[].tuan + ngay: thời gian phạt. Ngày kết thúc tự tính. */
+  phat: {
+    giaNgay: 15000,
+    giaTuan: 70000,
+    chuTaiKhoan: "NGUYEN HUY HOANG",
+    nganHang: "MoMo",
+    qr: "qr-momo.png",
+    danhSach: []
+  }
 };
