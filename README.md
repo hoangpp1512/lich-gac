@@ -4,7 +4,19 @@ Trang xem lịch trực ban, chạy hoàn toàn tĩnh trên GitHub Pages.
 
 - **Mọi người**: mặc định chỉ thấy lịch hôm nay. Bấm **Mở rộng** để xem hôm qua và 5 ngày tới.
 - Nút **Tối / Sáng** đổi giao diện. Lựa chọn được nhớ trên máy.
-- Mục **Phạt**: xem người bị phạt, ngày bắt đầu, thời gian và ngày kết thúc. Đóng phạt (1 ngày = 15.000đ, 1 tuần = 70.000đ) rồi hiện mã QR MoMo. Admin chỉnh thời gian và xuất `data.js`.
+- Mục **Phạt**: xem người bị phạt, ngày bắt đầu, thời gian và ngày kết thúc. Đóng phạt (1 ngày = 15.000đ, 1 tuần = 70.000đ) rồi hiện mã QR MoMo.
+
+## Tự động cập nhật danh sách phạt
+
+Không cần xuất `data.js` thủ công. Admin có thể cho trang tự ghi `phat.json` lên GitHub, GitHub Pages build lại sau khoảng 1 phút.
+
+1. Vào https://github.com/settings/personal-access-tokens/new tạo **Fine-grained token**.
+2. Repository access: **Only select repositories** → `hoangpp1512/lich-gac`.
+3. Repository permissions → **Contents: Read and write**. Các quyền khác để mặc định.
+4. Tạo token, copy chuỗi `github_pat_...`.
+5. Trên web: **Đăng nhập** admin → tab **Phạt** → dán token vào ô và bấm **Bật tự động**.
+
+Từ đó mỗi lần thêm/sửa/xóa/trừ ngày, trang tự commit `phat.json`; người xem tải lại sẽ thấy danh sách mới. Token chỉ lưu trong `localStorage` của trình duyệt admin, không nằm trong mã nguồn. Muốn tắt: bấm **Tắt tự động** hoặc thu hồi token trên GitHub. Nếu chưa bật, vẫn dùng được cách cũ: **Xuất data.js** rồi thay file trên GitHub.
 - **Quản trị**: đăng nhập mới sửa được ca và ghi chú.
 
 ## Cấu trúc

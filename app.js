@@ -226,6 +226,7 @@
     var tab = e.target.closest(".tab");
     if (!tab) return;
     section = tab.getAttribute("data-section");
+    if (section === "phat" && window.Phat.refreshRemote) window.Phat.refreshRemote();
     render();
   });
 
@@ -444,7 +445,7 @@
     if (section === "phat") {
       banner.innerHTML =
         "<strong>Chế độ quản trị</strong>" +
-        '<span class="grow">Sửa án phạt trên máy này. Bấm “Xuất data.js” rồi thay file trên GitHub để mọi người thấy.</span>' +
+        '<span class="grow">Sửa án phạt ở dưới. Bật “Tự động cập nhật” để ghi thẳng lên web, hoặc bấm “Xuất data.js”.</span>' +
         '<button class="btn btn-sm" id="btnExport">Xuất data.js</button>' +
         '<button class="btn btn-sm btn-danger" id="btnResetPhat">Hoàn tác phạt</button>';
       document.getElementById("btnExport").addEventListener("click", exportClick);
@@ -562,6 +563,7 @@
   // Cập nhật khi quay lại tab (qua nửa đêm thì "hôm nay" đổi)
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible") return;
+    if (window.Phat.refreshRemote) window.Phat.refreshRemote();
     var n = new Date();
     n = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12);
     if (keyOf(n) !== keyOf(today)) {
