@@ -1,4 +1,13 @@
 {
-  "capNhat": "2026-12-16T12:05:10.172Z",
-  "danhSach": []
+  "capNhat": "2026-12-16T12:06:17.213Z",
+  "danhSach": [
+    {
+      "id": "pmxq33lhv20",
+      "ten": "Hưng ba ba",
+      "batDau": "2026-12-14",
+      "tuan": 2,
+      "ngay": 0,
+      "lyDo": "Bỏ gác"
+    }
+  ]
 }
